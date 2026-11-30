@@ -1379,3 +1379,7 @@ footer {
     font-size: 14px;
   }
 }
+/* Move only the homepage banner down below the navigation */
+.hero-image-wrap {
+  margin-top: 24px;
+}
