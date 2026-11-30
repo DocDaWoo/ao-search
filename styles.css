@@ -7,29 +7,21 @@
 
 .hero {
   display: grid;
-  grid-template-columns: 1fr 0.9fr;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 55px;
-  text-align: left;
+  gap: 0;
+  text-align: center;
 }
 
-.hero-content {
-  max-width: 650px;
-  margin: 0;
-}
-
-.hero p {
-  margin-left: 0;
-}
-
-.hero-actions {
-  justify-content: flex-start;
-}
+/* Full-width banner above hero headline */
 
 .hero-image-wrap {
+  grid-column: 1;
+  grid-row: 1;
   width: 100%;
-  max-width: 560px;
-  justify-self: end;
+  max-width: 1200px;
+  justify-self: center;
+  margin: 0 auto 24px;
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid rgba(198,161,91,0.45);
@@ -37,10 +29,31 @@
 }
 
 .hero-image {
+  display: block;
   width: 100%;
-  height: 420px;
+  height: 360px;
   object-fit: cover;
   object-position: center;
+}
+
+/* Hero headline and content */
+
+.hero-content {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-actions {
+  justify-content: center;
 }
 
 /* Brand image and text */
@@ -67,6 +80,8 @@
   min-height: 320px;
   object-fit: cover;
 }
+
+/* Brand copy */
 
 .brand-copy .section-intro {
   margin-bottom: 0;
@@ -112,7 +127,7 @@
 
   .hero {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 0;
     text-align: center;
   }
 
@@ -120,22 +135,14 @@
     margin: auto;
   }
 
-  .hero p {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-actions {
-    justify-content: center;
-  }
-
   .hero-image-wrap {
-    max-width: 650px;
+    max-width: 100%;
     justify-self: center;
+    margin-bottom: 24px;
   }
 
   .hero-image {
-    height: 350px;
+    height: 300px;
   }
 
   .brand-feature,
@@ -169,6 +176,10 @@
 
   .hero h1 {
     font-size: 38px;
+  }
+
+  .hero-image-wrap {
+    margin-bottom: 24px;
   }
 
   .hero-image {
