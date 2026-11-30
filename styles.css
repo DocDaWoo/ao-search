@@ -1,30 +1,194 @@
 
 /* =========================================
-   AO SEARCH HOMEPAGE IMAGE ENHANCEMENTS
+   AO SEARCH
+   COMPLETE WEBSITE STYLESHEET
    ========================================= */
 
-/* Homepage hero image layout */
+/* =========================================
+   1. GLOBAL SETTINGS
+   ========================================= */
 
-.hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: 0;
+:root {
+  --navy: #101d31;
+  --navy-light: #1c304a;
+  --navy-deep: #091321;
+
+  --gold: #c6a15b;
+  --gold-light: #dfc17d;
+
+  --white: #ffffff;
+  --ivory: #f7f6f2;
+  --light: #eef0f3;
+
+  --text: #263344;
+  --muted: #687586;
+  --border: #dce1e7;
+
+  --shadow: 0 12px 35px rgba(0,0,0,0.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 88%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.center {
   text-align: center;
 }
 
-/* Full-width banner above hero headline */
+/* =========================================
+   2. HEADER AND NAVIGATION
+   ========================================= */
+
+header {
+  background: var(--navy-deep);
+  border-bottom: 1px solid rgba(198,161,91,0.3);
+  position: relative;
+  z-index: 10;
+}
+
+.navbar {
+  width: 88%;
+  max-width: 1350px;
+  min-height: 85px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.logo {
+  color: var(--white);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+nav a {
+  color: #e1e5eb;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--gold-light);
+}
+
+/* =========================================
+   3. BUTTONS
+   ========================================= */
+
+.button,
+.button-outline {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  transition: all 0.25s ease;
+}
+
+.button {
+  background: var(--gold);
+  color: var(--navy-deep);
+  border: 1px solid var(--gold);
+}
+
+.button:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--gold);
+}
+
+.button-outline:hover {
+  background: var(--gold);
+  color: var(--navy-deep);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   4. HOMEPAGE HERO SECTION
+   ========================================= */
+
+.hero {
+  background:
+    linear-gradient(
+      135deg,
+      var(--navy-deep),
+      var(--navy-light)
+    );
+
+  padding: 65px 6% 85px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  gap: 0;
+}
+
+/* Full-width banner ABOVE headline */
 
 .hero-image-wrap {
-  grid-column: 1;
-  grid-row: 1;
   width: 100%;
   max-width: 1200px;
-  justify-self: center;
   margin: 0 auto 24px;
-  border-radius: 6px;
+
   overflow: hidden;
-  border: 1px solid rgba(198,161,91,0.45);
+  border-radius: 6px;
+
+  border: 1px solid rgba(198,161,91,0.55);
+
   box-shadow: 0 20px 55px rgba(0,0,0,0.35);
 }
 
@@ -32,31 +196,100 @@
   display: block;
   width: 100%;
   height: 360px;
+
   object-fit: cover;
   object-position: center;
+
+  transition: transform 0.4s ease;
 }
 
-/* Hero headline and content */
+.hero-image-wrap:hover .hero-image {
+  transform: scale(1.025);
+}
+
+/* Hero headline and text */
 
 .hero-content {
-  grid-column: 1;
-  grid-row: 2;
   width: 100%;
   max-width: 950px;
   margin: 0 auto;
   text-align: center;
 }
 
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.15;
+  margin-bottom: 25px;
+  font-weight: 800;
+}
+
+.gold {
+  color: var(--gold-light);
+}
+
 .hero p {
-  margin-left: auto;
-  margin-right: auto;
+  color: #d4dce6;
+  font-size: 17px;
+  max-width: 750px;
+  margin: 0 auto 32px;
 }
 
 .hero-actions {
+  display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
-/* Brand image and text */
+/* =========================================
+   5. GENERAL SECTION STYLING
+   ========================================= */
+
+section:not(.hero) {
+  padding: 90px 0;
+}
+
+.section-title {
+  color: var(--navy);
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  margin-bottom: 22px;
+  font-weight: 800;
+}
+
+.section-intro {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 800px;
+  margin-bottom: 30px;
+}
+
+.dark-section {
+  background: var(--navy);
+}
+
+.dark-section .section-title {
+  color: var(--white);
+}
+
+.dark-section .section-intro {
+  color: #cbd4df;
+}
+
+/* =========================================
+   6. BRAND IMAGE AND TEXT
+   ========================================= */
 
 .brand-feature {
   display: grid;
@@ -76,18 +309,58 @@
 .section-image {
   display: block;
   width: 100%;
-  height: 100%;
   min-height: 320px;
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-/* Brand copy */
+.brand-image-wrap:hover .section-image,
+.employer-image-wrap:hover .section-image {
+  transform: scale(1.025);
+}
 
 .brand-copy .section-intro {
   margin-bottom: 0;
 }
 
-/* Employer image and text */
+/* =========================================
+   7. SERVICE CARDS
+   ========================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: var(--white);
+  padding: 35px 30px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  color: var(--navy);
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   8. EMPLOYER IMAGE AND TEXT
+   ========================================= */
 
 .employer-feature {
   display: grid;
@@ -108,37 +381,189 @@
   box-shadow: 0 18px 45px rgba(0,0,0,0.25);
 }
 
-/* Image hover refinement */
+/* =========================================
+   9. INNER PAGE HERO
+   ========================================= */
 
-.hero-image,
-.section-image {
-  transition: transform 0.4s ease;
+.page-hero {
+  background: linear-gradient(
+    135deg,
+    var(--navy-deep),
+    var(--navy-light)
+  );
+
+  padding: 85px 6%;
+  text-align: center;
 }
 
-.hero-image-wrap:hover .hero-image,
-.brand-image-wrap:hover .section-image,
-.employer-image-wrap:hover .section-image {
-  transform: scale(1.025);
+.page-hero h1 {
+  color: var(--white);
+  font-size: 48px;
+  margin-bottom: 18px;
 }
 
-/* Tablet layout */
+.page-hero p {
+  color: #d4dce6;
+  max-width: 750px;
+  margin: auto;
+}
+
+/* =========================================
+   10. PAGE CONTENT
+   ========================================= */
+
+.page-content {
+  padding: 80px 0;
+}
+
+.page-content h2 {
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.page-content p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+/* =========================================
+   11. PILLARS AND FEATURE BLOCKS
+   ========================================= */
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.pillar {
+  padding: 30px;
+  background: var(--ivory);
+  border-left: 3px solid var(--gold);
+}
+
+.pillar h3 {
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   12. PRICING
+   ========================================= */
+
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.pricing-card {
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  background: var(--white);
+}
+
+.pricing-card h3 {
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.pricing-card p {
+  color: var(--muted);
+}
+
+/* =========================================
+   13. CONTACT
+   ========================================= */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.contact-info {
+  background: var(--navy);
+  padding: 35px;
+  color: var(--white);
+  border-radius: 4px;
+}
+
+.contact-info h2 {
+  color: var(--gold-light);
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  color: #d4dce6;
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   14. FOOTER
+   ========================================= */
+
+footer {
+  background: var(--navy-deep);
+  border-top: 1px solid rgba(198,161,91,0.35);
+  padding: 55px 6%;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 25px 0;
+}
+
+.footer-links a {
+  color: #cbd4df;
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold-light);
+}
+
+footer p {
+  color: #929eac;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* =========================================
+   15. TABLET RESPONSIVENESS
+   ========================================= */
 
 @media (max-width: 850px) {
 
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 0;
-    text-align: center;
+  .navbar {
+    flex-direction: column;
+    padding: 22px 0;
+    gap: 20px;
   }
 
-  .hero-content {
-    margin: auto;
-  }
-
-  .hero-image-wrap {
-    max-width: 100%;
-    justify-self: center;
-    margin-bottom: 24px;
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
   }
 
   .hero-image {
@@ -146,17 +571,16 @@
   }
 
   .brand-feature,
-  .employer-feature {
+  .employer-feature,
+  .split-layout,
+  .contact-layout {
     grid-template-columns: 1fr;
     gap: 30px;
   }
 
-  .brand-copy {
-    order: 1;
-  }
-
-  .brand-image-wrap {
-    order: 2;
+  .grid,
+  .pillars {
+    grid-template-columns: 1fr 1fr;
   }
 
   .section-image {
@@ -166,16 +590,30 @@
 
 }
 
-/* Mobile layout */
+/* =========================================
+   16. MOBILE RESPONSIVENESS
+   ========================================= */
 
 @media (max-width: 550px) {
 
-  .hero {
-    padding: 65px 6%;
+  .container {
+    width: 90%;
   }
 
-  .hero h1 {
-    font-size: 38px;
+  .navbar {
+    width: 90%;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 55px 6% 65px;
   }
 
   .hero-image-wrap {
@@ -184,6 +622,14 @@
 
   .hero-image {
     height: 240px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero p {
+    font-size: 15px;
   }
 
   .hero-actions {
@@ -195,6 +641,20 @@
     text-align: center;
   }
 
+  section:not(.hero) {
+    padding: 65px 0;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .grid,
+  .pillars,
+  .pricing {
+    grid-template-columns: 1fr;
+  }
+
   .brand-feature,
   .employer-feature {
     gap: 24px;
@@ -203,6 +663,42 @@
   .section-image {
     min-height: 220px;
     max-height: 280px;
+  }
+
+  .page-hero {
+    padding: 65px 6%;
+  }
+
+  .page-hero h1 {
+    font-size: 36px;
+  }
+
+  .footer-links {
+    gap: 15px;
+  }
+
+}
+
+/* =========================================
+   17. SMALL PHONE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 380px) {
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 11px;
   }
 
 }
